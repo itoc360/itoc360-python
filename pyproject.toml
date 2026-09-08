@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "itoc360"
+dynamic = ["version"]
+description = "Official Python SDK for the ITOC360 Events API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "ITOC360 INC" }]
+keywords = [
+    "itoc360",
+    "incident-management",
+    "on-call",
+    "alerting",
+    "observability",
+    "monitoring",
+    "sre",
+    "prometheus",
+    "alertmanager",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.itoc360.com"
+Documentation = "https://docs.itoc360.com"
+Source = "https://github.com/itoc360/itoc360-python"
+Issues = "https://github.com/itoc360/itoc360-python/issues"
+Changelog = "https://github.com/itoc360/itoc360-python/releases"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "mypy>=1.11", "ruff>=0.6"]
+
+[tool.hatch.version]
+path = "src/itoc360/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/itoc360"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The package is importable from the checkout, so the tests run without an
+# install. CI still installs the wheel separately to exercise packaging.
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "examples"]

@@ -1,0 +1,28 @@
+# Build output
+build/
+dist/
+*.egg-info/
+
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Local environment — never commit tokens
+.env
+.env.*
